@@ -1,6 +1,6 @@
 # Pornhub
 
-![Logo Pornhub](https://upload.wikimedia.org/wikipedia/commons/a/a4/Pornhub-logo.svg)
+![Logo Pornhub](https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Pornhub-logo.svg/250px-Pornhub-logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20231111054238)
 
 ## Psychologie barev
 
