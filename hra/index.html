@@ -1,13 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="cs" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pexeso</title>
+    <title>Pexeso</title>
 
-   
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
         
@@ -15,7 +14,7 @@
 </head>
 <body>
 
-   <nav class="navbar navbar-expand-md navbar-dark bg-primary">
+<nav class="navbar navbar-expand-md navbar-dark bg-primary">
     <div class="container">
         <a class="navbar-brand" href="#">Pexeso</a>
 
@@ -42,47 +41,116 @@
 
 <section id="uvod" class="container text-center py-5">
     <h1>Pexeso</h1>
-    <p>najdi všechny stejné dvojice obrázků</p>
+    <p>Najdi všechny stejné dvojice obrázků.</p>
 </section>
 
 <section id="hra" class="container text-center py-5">
     <h2>Herní plocha</h2>
 
     <div class="my-4">
-        <p>Počet tahů: 0</p>
-        <button class="btn btn-primary">Nová hra</button>
+        <p>Počet tahů: <span id="pocet-tahu">0</span></p>
+        <button id="nova-hra" class="btn btn-primary">Nová hra</button>
     </div>
 
-    <div class="row row-cols-3 g-3">
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
-        <div class="col"><div class="card p-4 bg-primary text-white">?</div></div>
+    <div id="herni-plocha" class="row row-cols-3 row-cols-md-4 g-3 mx-auto" style="max-width: 700px;">
     </div>
 </section>
 
 <section id="pravidla" class="container text-center py-5">
     <h2>Pravidla hry</h2>
-    <p>otoč dvě karty a pokus se najít stejné obrázky</p>
+    <p>Otoč dvě karty a pokus se najít stejné obrázky.</p>
 </section>
 
 <footer class="bg-primary text-white text-center py-3">
     Autor: Kristián Mošna
 </footer>
 
-   
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script>
-    
-    </script>
+<script>
+const obrazky = ["🐶", "🐱", "🦊", "🐼", "🦁", "🐸"];
+
+let karty = [];
+let pocetTahu = 0;
+let otoceneKarty = [];
+let zamek = false;
+let nalezeneDvojice = 0;
+
+const herniPlocha = document.getElementById("herni-plocha");
+const pocitadlo = document.getElementById("pocet-tahu");
+const novaHra = document.getElementById("nova-hra");
+
+function zamichatKarty() {
+    karty = [...obrazky, ...obrazky];
+    karty.sort(() => Math.random() - 0.5);
+}
+
+function vykreslitKarty() {
+    herniPlocha.innerHTML = "";
+
+    karty.forEach((obrazek, index) => {
+        const sloupec = document.createElement("div");
+        sloupec.classList.add("col");
+
+        const karta = document.createElement("div");
+        karta.classList.add("card", "bg-primary", "text-white", "p-4", "fs-2");
+        karta.style.cursor = "pointer";
+        karta.textContent = "?";
+
+       karta.addEventListener("click", function() {
+
+if (zamek || otoceneKarty.includes(karta) || karta.classList.contains("nalezeno")) {
+    return;
+}
+
+    karta.textContent = obrazek;
+    karta.classList.remove("bg-primary");
+    karta.classList.add("bg-success");
+
+    otoceneKarty.push(karta);
+
+    if (otoceneKarty.length === 2) {
+    pocetTahu++;
+    pocitadlo.textContent = pocetTahu;
+
+    const prvni = otoceneKarty[0];
+    const druha = otoceneKarty[1];
+
+  if (prvni.textContent === druha.textContent) {
+    nalezeneDvojice++;
+
+    prvni.classList.add("nalezeno");
+    druha.classList.add("nalezeno");
+
+    otoceneKarty = [];
+}
+else {
+        zamek = true;
+
+        setTimeout(function() {
+            prvni.textContent = "?";
+            druha.textContent = "?";
+
+            prvni.classList.remove("bg-success");
+            druha.classList.remove("bg-success");
+
+            prvni.classList.add("bg-primary");
+            druha.classList.add("bg-primary");
+
+            otoceneKarty = [];
+            zamek = false;
+        }, 1000);
+    }
+}
+
+        sloupec.appendChild(karta);
+        herniPlocha.appendChild(sloupec);
+    });
+}
+ 
+zamichatKarty();
+vykreslitKarty();
+</script>
+
 </body>
 </html>
